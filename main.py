@@ -1,21 +1,33 @@
 import random
 
-symbols = "+-/*!&$#?=@abcdefghijklnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890"
+specials = "+-/*!$#?=@"
+digits = "1234567890"
+lowercase = "abcdefghijklnopqrstuvwxyz"
+uppercase = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
-length_str = input("Введите желаемую длину пароля: ")
+all_symbols = specials + digits + lowercase + uppercase
+
 try:
-    length = int(length_str)
-    if length <= 0:
-        raise ValueError("Длина должна быть положительным числом.")
-except ValueError:
-    print("Ошибка: введите корректное положительное целое число для длины пароля.")
-    raise SystemExit(1)
+    length = int(input("Введите длину пароля: "))
+    if length < 6:  # минимально, чтобы вместить все категории
+        raise ValueError("Длина пароля должна быть не меньше 6.")
+except ValueError as e:
+    print("Ошибка:", e)
+    exit()
 
+password_chars = [
+    random.choice(specials),
+    random.choice(specials),
+    random.choice(digits),
+    random.choice(digits),
+    random.choice(lowercase),
+    random.choice(uppercase),
+]
 
-generated_password = ""
+password_chars += [random.choice(all_symbols) for _ in range(length - len(password_chars))]
 
-for _ in range(length):
-    generated_password += random.choice(symbols)
+random.shuffle(password_chars)
 
+password = "".join(password_chars)
 
-print("Сгенерированный пароль:", generated_password)
+print("Сгенерированный пароль:", password)
